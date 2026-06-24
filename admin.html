@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin · Invitaciones Branco & Josselyn</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Pinyon+Script&family=Tenor+Sans&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0a1f44;--royal:#2b5cd6;--sky:#6f9bff;--mist:#aec6ff;
+    --cream:#fbf9f3;--gold:#c9a25a;--gold-soft:#e3c98c;--line:#e7e2d6;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Cormorant Garamond',serif;background:var(--cream);color:var(--ink);min-height:100vh}
+  .topbar{background:var(--ink);color:#fff;padding:26px 22px;text-align:center}
+  .topbar h1{font-family:'Pinyon Script',cursive;font-size:2.6rem;line-height:1}
+  .topbar .amp{color:var(--gold)}
+  .topbar p{font-family:'Tenor Sans',sans-serif;letter-spacing:.35em;font-size:.62rem;text-transform:uppercase;color:var(--gold-soft);margin-top:8px}
+
+  .container{max-width:1040px;margin:0 auto;padding:34px 22px 80px;display:grid;grid-template-columns:1fr 1fr;gap:30px}
+  @media(max-width:860px){.container{grid-template-columns:1fr}}
+
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:30px;box-shadow:0 10px 40px rgba(10,31,68,.06)}
+  .card h2{font-family:'Tenor Sans',sans-serif;letter-spacing:.25em;font-size:.72rem;text-transform:uppercase;color:var(--gold);margin-bottom:22px}
+
+  label{display:block;font-family:'Tenor Sans',sans-serif;letter-spacing:.12em;font-size:.62rem;text-transform:uppercase;color:var(--royal);margin:16px 0 7px}
+  input,select{width:100%;padding:13px 15px;border:1px solid var(--line);border-radius:10px;font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:var(--ink);background:var(--cream);transition:.25s}
+  input:focus,select:focus{outline:none;border-color:var(--royal);background:#fff;box-shadow:0 0 0 3px rgba(43,92,214,.1)}
+
+  .btn{margin-top:22px;width:100%;background:var(--ink);color:#fff;border:none;border-radius:40px;padding:15px;font-family:'Tenor Sans',sans-serif;letter-spacing:.22em;font-size:.7rem;text-transform:uppercase;cursor:pointer;transition:.3s}
+  .btn:hover{background:var(--royal)}
+  .btn.gold{background:var(--gold);color:var(--ink)}
+  .btn.gold:hover{background:var(--gold-soft)}
+
+  .link-box{margin-top:22px;padding:16px;background:var(--cream);border:1px dashed var(--mist);border-radius:10px;word-break:break-all;font-size:1.05rem;color:var(--royal);min-height:54px}
+  .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+  .actions a,.actions button{text-align:center;text-decoration:none;border:1px solid var(--line);border-radius:40px;padding:12px;font-family:'Tenor Sans',sans-serif;letter-spacing:.16em;font-size:.62rem;text-transform:uppercase;color:var(--ink);background:#fff;cursor:pointer;transition:.25s}
+  .actions a:hover,.actions button:hover{border-color:var(--royal);color:var(--royal)}
+
+  /* lista */
+  .list-card{grid-column:1/-1}
+  table{width:100%;border-collapse:collapse;margin-top:14px}
+  th{font-family:'Tenor Sans',sans-serif;letter-spacing:.14em;font-size:.58rem;text-transform:uppercase;color:var(--gold);text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
+  td{padding:12px 8px;border-bottom:1px solid var(--line);font-size:1.15rem}
+  td .mini{display:inline-flex;gap:6px}
+  td .mini a,td .mini button{font-family:'Tenor Sans',sans-serif;font-size:.55rem;letter-spacing:.1em;text-transform:uppercase;padding:7px 11px;border-radius:30px;border:1px solid var(--line);background:#fff;color:var(--ink);text-decoration:none;cursor:pointer}
+  td .mini a.wsp{background:#25d366;border-color:#25d366;color:#fff}
+  td .mini button.del{color:#c0392b;border-color:#f0c9c4}
+  .empty{text-align:center;color:var(--mist);font-style:italic;padding:26px;font-size:1.1rem}
+  .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:13px 26px;border-radius:40px;font-family:'Tenor Sans',sans-serif;letter-spacing:.16em;font-size:.62rem;text-transform:uppercase;opacity:0;transition:.35s;pointer-events:none}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .hint{font-size:1rem;color:#8a93a8;font-style:italic;margin-top:8px;line-height:1.5}
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <h1>Branco <span class="amp">&amp;</span> Josselyn</h1>
+    <p>Panel de invitaciones · 04 Julio 2026</p>
+  </div>
+
+  <div class="container">
+    <!-- GENERADOR -->
+    <div class="card">
+      <h2>Nueva invitación</h2>
+      <label>Nombre del invitado</label>
+      <input id="fName" type="text" placeholder="Ej. Familia Pérez García" value="">
+
+      <label>Número de pases</label>
+      <select id="fPasses">
+        <option value="1">1 pase</option>
+        <option value="2" selected>2 pases</option>
+        <option value="3">3 pases</option>
+        <option value="4">4 pases</option>
+        <option value="5">5 pases</option>
+      </select>
+
+      <label>WhatsApp de los novios (para confirmar)</label>
+      <input id="fWsp" type="text" placeholder="51999888777" value="51999999999">
+      <p class="hint">Código de país sin "+". Perú = 51. Aquí llegan las confirmaciones.</p>
+
+      <button class="btn" id="genBtn">Generar invitación</button>
+      <button class="btn gold" id="addBtn">Agregar a la lista ↓</button>
+    </div>
+
+    <!-- RESULTADO -->
+    <div class="card">
+      <h2>Link generado</h2>
+      <div class="link-box" id="linkBox">El link aparecerá aquí…</div>
+      <div class="actions">
+        <button id="copyBtn">Copiar link</button>
+        <a id="openBtn" href="#" target="_blank">Ver invitación</a>
+        <a id="wspBtn" href="#" target="_blank" style="grid-column:1/-1;background:#25d366;border-color:#25d366;color:#fff">Enviar por WhatsApp</a>
+      </div>
+      <p class="hint">El link abre la misma invitación premium, ya personalizada con el nombre y los pases. Súbelo a tu hosting o compártelo tal cual.</p>
+    </div>
+
+    <!-- LISTA -->
+    <div class="card list-card">
+      <h2>Invitados guardados (<span id="count">0</span>)</h2>
+      <table>
+        <thead><tr><th>Invitado</th><th>Pases</th><th style="text-align:right">Acciones</th></tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+      <div class="empty" id="empty">Aún no agregaste invitados. Crea uno arriba y dale "Agregar a la lista".</div>
+      <div class="actions" style="margin-top:22px">
+        <button id="exportBtn">Exportar CSV</button>
+        <button id="clearBtn" style="color:#c0392b;border-color:#f0c9c4">Vaciar lista</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+<script>
+  // base = misma carpeta, archivo invitacion.html
+  const BASE = location.href.replace(/admin\.html.*$/,'') + 'invitacion.html';
+  const $ = id => document.getElementById(id);
+  const KEY = 'bj_invitados';
+
+  function buildUrl(name, passes, wsp){
+    const p = new URLSearchParams();
+    p.set('invitado', name.trim());
+    p.set('pases', passes);
+    if(wsp) p.set('wsp', wsp.replace(/\D/g,''));
+    return BASE + '?' + p.toString();
+  }
+  function wspShare(name, url){
+    const t = encodeURIComponent('¡Hola ' + name + '! 💙 Branco & Josselyn te invitan a su boda. Abre tu invitación aquí:\n' + url);
+    return 'https://wa.me/?text=' + t;
+  }
+  function toast(msg){ const t=$('toast'); t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),1800); }
+
+  let current = '';
+  function generate(){
+    const name = $('fName').value || 'Estimado invitado';
+    const passes = $('fPasses').value;
+    const wsp = $('fWsp').value;
+    current = buildUrl(name, passes, wsp);
+    $('linkBox').textContent = current;
+    $('openBtn').href = current;
+    $('wspBtn').href = wspShare(name, current);
+    return {name, passes, wsp, url:current};
+  }
+
+  $('genBtn').onclick = ()=>{ generate(); toast('Link generado'); };
+  $('copyBtn').onclick = async ()=>{
+    if(!current) generate();
+    try{ await navigator.clipboard.writeText(current); toast('Link copiado ✓'); }
+    catch{ toast('Copia manual desde el recuadro'); }
+  };
+
+  /* ---------- lista persistente ---------- */
+  function load(){ try{ return JSON.parse(localStorage.getItem(KEY))||[] }catch{ return [] } }
+  function save(list){ localStorage.setItem(KEY, JSON.stringify(list)); }
+
+  function render(){
+    const list = load();
+    const tb = $('tbody'); tb.innerHTML='';
+    $('count').textContent = list.length;
+    $('empty').style.display = list.length ? 'none' : 'block';
+    list.forEach((g,i)=>{
+      const url = buildUrl(g.name, g.passes, g.wsp);
+      const tr = document.createElement('tr');
+      tr.innerHTML =
+        '<td>'+g.name+'</td>'+
+        '<td>'+g.passes+'</td>'+
+        '<td style="text-align:right"><span class="mini">'+
+          '<a href="'+url+'" target="_blank">Ver</a>'+
+          '<a class="wsp" href="'+wspShare(g.name,url)+'" target="_blank">WhatsApp</a>'+
+          '<button class="del" data-i="'+i+'">✕</button>'+
+        '</span></td>';
+      tb.appendChild(tr);
+    });
+    tb.querySelectorAll('.del').forEach(b=>b.onclick=()=>{
+      const list=load(); list.splice(+b.dataset.i,1); save(list); render(); toast('Invitado eliminado');
+    });
+  }
+
+  $('addBtn').onclick = ()=>{
+    const g = generate();
+    const list = load();
+    list.push({name:g.name, passes:g.passes, wsp:g.wsp});
+    save(list); render(); toast('Agregado a la lista ✓');
+  };
+
+  $('exportBtn').onclick = ()=>{
+    const list = load();
+    if(!list.length){ toast('Lista vacía'); return; }
+    let csv = 'Invitado,Pases,Link\n';
+    list.forEach(g=>{ csv += '"'+g.name+'",'+g.passes+',"'+buildUrl(g.name,g.passes,g.wsp)+'"\n'; });
+    const a=document.createElement('a');
+    a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(csv);
+    a.download='invitados-branco-josselyn.csv'; a.click();
+    toast('CSV exportado ✓');
+  };
+
+  $('clearBtn').onclick = ()=>{ if(confirm('¿Vaciar toda la lista de invitados?')){ save([]); render(); toast('Lista vaciada'); } };
+
+  generate();
+  render();
+</script>
+</body>
+</html>

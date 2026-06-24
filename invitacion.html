@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Branco & Josselyn · Nos Casamos</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Pinyon+Script&family=Tenor+Sans&display=swap" rel="stylesheet">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          serif: ['"Cormorant Garamond"', 'serif'],
+          script: ['"Pinyon Script"', 'cursive'],
+          sans: ['"Tenor Sans"', 'sans-serif'],
+        },
+        colors: {
+          ink:    '#0a1f44',
+          royal:  '#2b5cd6',
+          sky:    '#6f9bff',
+          mist:   '#aec6ff',
+          ivory:  '#f7f4ec',
+          cream:  '#fbf9f3',
+          gold:   '#c9a25a',
+          goldsoft:'#e3c98c',
+        },
+        letterSpacing: { ultra: '.45em' },
+      }
+    }
+  }
+</script>
+
+<style>
+  html{scroll-behavior:smooth}
+  body{background:#fbf9f3;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+  /* grano */
+  .grain{position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.045;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+  .petals{position:fixed;inset:0;z-index:5;pointer-events:none;overflow:hidden}
+  .petal{position:absolute;top:-8%;will-change:transform;animation:fall linear infinite}
+  @keyframes fall{0%{transform:translateY(-12vh) translateX(0) rotate(0)}100%{transform:translateY(112vh) translateX(50px) rotate(360deg)}}
+  .vline{background:linear-gradient(var(--tw-gradient-stops))}
+  /* línea de cronología que se dibuja */
+  #tlLine{transform-origin:top center;transform:scaleY(0)}
+  /* botón shimmer */
+  .shine{position:relative;overflow:hidden}
+  .shine::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(-120%)}
+  .shine:hover::after{transform:translateX(120%);transition:transform .8s ease}
+  @media (prefers-reduced-motion: reduce){.petal{display:none}}
+  .reveal{opacity:0}
+  /* barras de música */
+  #musicBars i{transition:height .2s}
+  #musicBtn.playing #musicBars i{animation:eq .9s ease-in-out infinite}
+  #musicBtn.playing #musicBars i:nth-child(1){animation-delay:0s}
+  #musicBtn.playing #musicBars i:nth-child(2){animation-delay:.18s}
+  #musicBtn.playing #musicBars i:nth-child(3){animation-delay:.36s}
+  #musicBtn.playing #musicBars i:nth-child(4){animation-delay:.54s}
+  @keyframes eq{0%,100%{height:30%}50%{height:100%}}
+  #musicBtn:not(.playing) #musicBars i{height:35%!important;opacity:.5}
+</style>
+</head>
+<body class="font-serif text-ink antialiased">
+
+<div class="grain"></div>
+<div class="petals" id="petals"></div>
+
+<!-- música de fondo -->
+<audio id="bgm" loop preload="auto" src="music.mp3"></audio>
+<button id="musicBtn" aria-label="Activar música"
+  class="fixed bottom-5 right-5 z-[55] hidden h-12 w-12 items-center justify-center rounded-full border border-goldsoft/50 bg-ink/70 text-goldsoft backdrop-blur-md transition-all duration-300 hover:scale-110 hover:border-goldsoft">
+  <span id="musicBars" class="flex items-end gap-[3px] h-4">
+    <i class="w-[2px] bg-goldsoft" style="height:40%"></i>
+    <i class="w-[2px] bg-goldsoft" style="height:90%"></i>
+    <i class="w-[2px] bg-goldsoft" style="height:60%"></i>
+    <i class="w-[2px] bg-goldsoft" style="height:100%"></i>
+  </span>
+</button>
+
+<!-- ============ PORTADA / SOBRE ============ -->
+<section id="cover" class="fixed inset-0 z-50 flex items-center justify-center px-6 text-center"
+  style="background:radial-gradient(125% 95% at 50% -5%, #14306e 0%, #0a1f44 52%, #05122e 100%)">
+
+  <!-- halo dorado -->
+  <div class="pointer-events-none absolute h-[520px] w-[520px] rounded-full opacity-30 blur-3xl"
+       style="background:radial-gradient(circle, rgba(201,162,90,.55), transparent 70%)"></div>
+
+  <svg id="covFlowTop" class="absolute left-1/2 -translate-x-1/2 top-6 w-[300px]" viewBox="0 0 300 56" fill="none">
+    <g stroke="#c9a25a" stroke-width="1.1" stroke-linecap="round" fill="none">
+      <path d="M150 30 C 120 30 96 25 70 15"/><path d="M150 30 C 180 30 204 25 230 15"/>
+    </g>
+    <g fill="#c9a25a">
+      <ellipse cx="124" cy="28" rx="9" ry="3.4" transform="rotate(-18 124 28)"/>
+      <ellipse cx="106" cy="24" rx="8" ry="3" transform="rotate(-24 106 24)"/>
+      <ellipse cx="88" cy="19" rx="7" ry="2.6" transform="rotate(-30 88 19)"/>
+      <ellipse cx="176" cy="28" rx="9" ry="3.4" transform="rotate(18 176 28)"/>
+      <ellipse cx="194" cy="24" rx="8" ry="3" transform="rotate(24 194 24)"/>
+      <ellipse cx="212" cy="19" rx="7" ry="2.6" transform="rotate(30 212 19)"/>
+    </g>
+    <g fill="#6f9bff" opacity=".85">
+      <ellipse cx="138" cy="33" rx="6" ry="2.4" transform="rotate(-12 138 33)"/>
+      <ellipse cx="162" cy="33" rx="6" ry="2.4" transform="rotate(12 162 33)"/>
+    </g>
+    <circle cx="150" cy="30" r="3.4" fill="#e3c98c"/>
+    <path d="M150 26 l2.2 4 -2.2 4 -2.2-4z" fill="#c9a25a"/>
+  </svg>
+
+  <div class="relative z-10 text-ivory">
+    <p id="cOrn" class="font-sans uppercase text-goldsoft text-[.66rem] tracking-ultra mb-5">Nuestra Boda · 04 Julio 2026</p>
+    <h1 id="cNames" class="font-script text-white leading-[.92] text-[clamp(3rem,7.5vw,5.2rem)]"
+        style="text-shadow:0 8px 36px rgba(0,0,0,.45)">
+      Branco<span class="block text-gold text-[.5em] my-[.02em] opacity-90">&amp;</span>Josselyn
+    </h1>
+
+    <div id="cLine" class="mx-auto mt-6 h-px w-0" style="background:linear-gradient(90deg,transparent,#e3c98c,transparent)"></div>
+
+    <!-- tarjeta invitado -->
+    <div id="cGuest" class="mx-auto mt-7 max-w-[340px] rounded-2xl border border-goldsoft/30 bg-white/[.04] px-6 py-5 backdrop-blur-sm">
+      <p class="font-sans uppercase text-goldsoft text-[.58rem] tracking-[.4em]">Con cariño para</p>
+      <p id="guestName" class="font-serif font-medium text-white text-[clamp(1.5rem,5vw,2rem)] leading-tight mt-2">Estimado invitado</p>
+      <div class="mt-3 flex items-center justify-center gap-2 text-mist text-[.95rem]">
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14c2.6 0 4.5 1.8 4.5 4.5"/></svg>
+        <span id="passesText">Reservamos 2 pases para ti</span>
+      </div>
+    </div>
+
+    <button id="openBtn" class="shine group mt-7 inline-flex items-center gap-3 rounded-full border border-goldsoft px-9 py-3.5 font-sans uppercase text-[.7rem] tracking-[.28em] text-ivory transition-all duration-500 hover:bg-gold hover:text-ink hover:tracking-[.34em]">
+      Abrir invitación
+      <svg class="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </button>
+  </div>
+
+  <svg id="covFlowBot" class="absolute left-1/2 -translate-x-1/2 bottom-6 w-[300px] rotate-180" viewBox="0 0 300 56" fill="none">
+    <g stroke="#c9a25a" stroke-width="1.1" stroke-linecap="round" fill="none">
+      <path d="M150 30 C 120 30 96 25 70 15"/><path d="M150 30 C 180 30 204 25 230 15"/>
+    </g>
+    <g fill="#c9a25a">
+      <ellipse cx="124" cy="28" rx="9" ry="3.4" transform="rotate(-18 124 28)"/>
+      <ellipse cx="106" cy="24" rx="8" ry="3" transform="rotate(-24 106 24)"/>
+      <ellipse cx="88" cy="19" rx="7" ry="2.6" transform="rotate(-30 88 19)"/>
+      <ellipse cx="176" cy="28" rx="9" ry="3.4" transform="rotate(18 176 28)"/>
+      <ellipse cx="194" cy="24" rx="8" ry="3" transform="rotate(24 194 24)"/>
+      <ellipse cx="212" cy="19" rx="7" ry="2.6" transform="rotate(30 212 19)"/>
+    </g>
+    <g fill="#6f9bff" opacity=".85">
+      <ellipse cx="138" cy="33" rx="6" ry="2.4" transform="rotate(-12 138 33)"/>
+      <ellipse cx="162" cy="33" rx="6" ry="2.4" transform="rotate(12 162 33)"/>
+    </g>
+    <circle cx="150" cy="30" r="3.4" fill="#e3c98c"/>
+  </svg>
+</section>
+
+<main class="relative z-10">
+
+  <!-- ===== HERO ===== -->
+  <section id="hero" class="relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-6 text-center"
+           style="background:radial-gradient(115% 75% at 50% 0%, #ffffff 0%, #fbf9f3 58%)">
+    <!-- halos atmosféricos parallax -->
+    <div data-speed="0.85" class="pointer-events-none absolute -left-28 top-4 h-80 w-80 rounded-full opacity-40 blur-[90px]" style="background:radial-gradient(circle,#aec6ff,transparent 70%)"></div>
+    <div data-speed="1.2" class="pointer-events-none absolute -right-32 bottom-0 h-96 w-96 rounded-full opacity-30 blur-[100px]" style="background:radial-gradient(circle,#cfe0ff,transparent 70%)"></div>
+    <!-- rama botánica decorativa -->
+    <svg class="pointer-events-none absolute left-6 bottom-10 hidden w-28 opacity-30 md:block" viewBox="0 0 80 200" fill="none" stroke="#6f9bff" stroke-width="1.3" stroke-linecap="round">
+      <path d="M40 195 C 36 150 40 100 44 18" fill="none"/>
+      <ellipse cx="28" cy="160" rx="13" ry="4.5" transform="rotate(38 28 160)" fill="#6f9bff" stroke="none"/>
+      <ellipse cx="56" cy="138" rx="13" ry="4.5" transform="rotate(-38 56 138)" fill="#6f9bff" stroke="none"/>
+      <ellipse cx="30" cy="118" rx="12" ry="4.2" transform="rotate(40 30 118)" fill="#6f9bff" stroke="none"/>
+      <ellipse cx="55" cy="96" rx="12" ry="4.2" transform="rotate(-40 55 96)" fill="#6f9bff" stroke="none"/>
+      <ellipse cx="32" cy="74" rx="11" ry="4" transform="rotate(42 32 74)" fill="#6f9bff" stroke="none"/>
+      <ellipse cx="50" cy="52" rx="10" ry="3.6" transform="rotate(-42 50 52)" fill="#6f9bff" stroke="none"/>
+    </svg>
+
+    <p class="hero-anim font-sans uppercase text-gold text-[.78rem] tracking-[.55em] mb-8">Nos Casamos</p>
+    <h2 id="heroNames" class="hero-anim font-script text-ink leading-[.86] text-[clamp(3.5rem,11vw,7rem)]">
+      Branco<span class="block text-gold text-[.46em] my-[.02em]">&amp;</span>Josselyn
+    </h2>
+    <div class="hero-anim my-7 flex items-center gap-4 text-royal">
+      <span class="h-px w-16" style="background:linear-gradient(90deg,transparent,#aec6ff)"></span>
+      <svg class="h-6 w-6" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7-4.6-9.3-9C1 8.6 2.7 5.5 6 5.5c2 0 3.2 1.2 4 2.4.8-1.2 2-2.4 4-2.4 3.3 0 5 3.1 3.3 6.5C19 16.4 12 21 12 21z"/></svg>
+      <span class="h-px w-16" style="background:linear-gradient(90deg,#aec6ff,transparent)"></span>
+    </div>
+    <p id="heroGuest" class="hero-anim font-serif italic text-royal text-[clamp(1.3rem,3.4vw,1.9rem)]">Y queremos que seas parte de este día</p>
+
+    <div class="hero-anim absolute bottom-8 flex flex-col items-center gap-2 text-mist">
+      <span class="font-sans uppercase text-[.55rem] tracking-[.3em]">Desliza</span>
+      <svg class="h-5 w-5 animate-bounce" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+    </div>
+  </section>
+
+  <!-- ===== FECHA + COUNTDOWN ===== -->
+  <section id="date" class="relative overflow-hidden bg-ink py-28 px-6 text-ivory">
+    <div class="mx-auto max-w-2xl text-center">
+      <p class="sec-label font-sans uppercase text-gold/60 text-[.62rem] tracking-[.4em] mb-3">01 — Reserva la fecha</p>
+      <div class="dt-anim flex items-center justify-center gap-[clamp(14px,4vw,40px)] my-8">
+        <div><div class="font-serif font-light text-white text-[clamp(2.6rem,9vw,4.6rem)] leading-none">04</div><div class="font-sans uppercase text-mist text-[.8rem] tracking-[.4em] mt-1">Sábado</div></div>
+        <div class="h-14 w-px opacity-50" style="background:linear-gradient(#6f9bff,transparent,#6f9bff)"></div>
+        <div class="font-script text-goldsoft text-[clamp(2.8rem,9vw,4.4rem)]">Julio</div>
+        <div class="h-14 w-px opacity-50" style="background:linear-gradient(#6f9bff,transparent,#6f9bff)"></div>
+        <div><div class="font-serif font-light text-white text-[clamp(2.6rem,9vw,4.6rem)] leading-none">2026</div><div class="font-sans uppercase text-mist text-[.8rem] tracking-[.4em] mt-1">11:00 am</div></div>
+      </div>
+
+      <div class="mt-12 flex justify-center gap-[clamp(16px,5vw,46px)]">
+        <div class="cd-box min-w-[64px]"><div class="font-serif text-white text-[clamp(2rem,7vw,3.2rem)] leading-none" id="cd-d">--</div><div class="font-sans uppercase text-sky text-[.6rem] tracking-[.25em] mt-2.5">Días</div></div>
+        <div class="cd-box min-w-[64px]"><div class="font-serif text-white text-[clamp(2rem,7vw,3.2rem)] leading-none" id="cd-h">--</div><div class="font-sans uppercase text-sky text-[.6rem] tracking-[.25em] mt-2.5">Horas</div></div>
+        <div class="cd-box min-w-[64px]"><div class="font-serif text-white text-[clamp(2rem,7vw,3.2rem)] leading-none" id="cd-m">--</div><div class="font-sans uppercase text-sky text-[.6rem] tracking-[.25em] mt-2.5">Min</div></div>
+        <div class="cd-box min-w-[64px]"><div class="font-serif text-white text-[clamp(2rem,7vw,3.2rem)] leading-none" id="cd-s">--</div><div class="font-sans uppercase text-sky text-[.6rem] tracking-[.25em] mt-2.5">Seg</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CRONOLOGÍA ===== -->
+  <section id="timeline" class="relative bg-cream py-28 px-6">
+    <div class="mx-auto max-w-xl">
+      <div class="text-center">
+        <p class="sec-label font-sans uppercase text-gold text-[.62rem] tracking-[.4em] mb-3">02 — Cronología de la boda</p>
+        <h3 class="sec-label font-serif font-medium text-ink text-[2.1rem]">El itinerario del día</h3>
+      </div>
+
+      <div class="relative mt-14 text-left">
+        <div id="tlLine" class="absolute left-[23px] top-10 bottom-10 w-px" style="background:linear-gradient(#aec6ff,#e3c98c,#aec6ff)"></div>
+
+        <!-- items -->
+        <div class="tl-item flex gap-6 py-4">
+          <div class="tl-dot relative z-10 flex h-12 w-12 flex-none items-center justify-center rounded-full border border-mist bg-cream text-royal shadow-[0_6px_18px_rgba(10,31,68,.12)]"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3l7 6v12H5V9l7-6z"/><path d="M12 3v6M9 9h6M10 21v-5h4v5"/></svg></div>
+          <div class="pt-1"><div class="font-sans uppercase text-gold text-[.66rem] tracking-[.2em]">11:00 am</div><div class="font-medium text-ink text-[1.35rem]">¡Sí, quiero! · Ceremonia religiosa</div></div>
+        </div>
+        <div class="tl-item flex gap-6 py-4">
+          <div class="tl-dot relative z-10 flex h-12 w-12 flex-none items-center justify-center rounded-full border border-mist bg-cream text-royal shadow-[0_6px_18px_rgba(10,31,68,.12)]"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="7" width="18" height="13" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 7l1.5-2h5L16 7"/></svg></div>
+          <div class="pt-1"><div class="font-sans uppercase text-gold text-[.66rem] tracking-[.2em]">12:30 pm</div><div class="font-medium text-ink text-[1.35rem]">Sesión de fotos</div></div>
+        </div>
+        <div class="tl-item flex gap-6 py-4">
+          <div class="tl-dot relative z-10 flex h-12 w-12 flex-none items-center justify-center rounded-full border border-mist bg-cream text-royal shadow-[0_6px_18px_rgba(10,31,68,.12)]"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 21V11M16 21V11M6 11h12M9 11c0-4 6-4 6 0M12 11V6"/></svg></div>
+          <div class="pt-1"><div class="font-sans uppercase text-gold text-[.66rem] tracking-[.2em]">1:30 pm</div><div class="font-medium text-ink text-[1.35rem]">Ingreso de los novios</div></div>
+        </div>
+        <div class="tl-item flex gap-6 py-4">
+          <div class="tl-dot relative z-10 flex h-12 w-12 flex-none items-center justify-center rounded-full border border-mist bg-cream text-royal shadow-[0_6px_18px_rgba(10,31,68,.12)]"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M7 12c0-4 10-4 10 0M9 12v8M15 12v8"/><circle cx="12" cy="6" r="2"/></svg></div>
+          <div class="pt-1"><div class="font-sans uppercase text-gold text-[.66rem] tracking-[.2em]">2:30 pm</div><div class="font-medium text-ink text-[1.35rem]">Almuerzo</div></div>
+        </div>
+        <div class="tl-item flex gap-6 py-4">
+          <div class="tl-dot relative z-10 flex h-12 w-12 flex-none items-center justify-center rounded-full border border-mist bg-cream text-royal shadow-[0_6px_18px_rgba(10,31,68,.12)]"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="9" width="16" height="11" rx="1"/><path d="M4 13h16M12 9v11M12 9c-2-3-6-2-5 1 .6 1.7 5-1 5-1zM12 9c2-3 6-2 5 1-.6 1.7-5-1-5-1z"/></svg></div>
+          <div class="pt-1"><div class="font-sans uppercase text-gold text-[.66rem] tracking-[.2em]">3:30 pm</div><div class="font-medium text-ink text-[1.35rem]">Entrega de regalos</div></div>
+        </div>
+        <div class="tl-item flex gap-6 py-4">
+          <div class="tl-dot relative z-10 flex h-12 w-12 flex-none items-center justify-center rounded-full border border-mist bg-cream text-royal shadow-[0_6px_18px_rgba(10,31,68,.12)]"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 20l5-13 9 5-14 8zM13 7l3-3M16 10l3-2"/></svg></div>
+          <div class="pt-1"><div class="font-sans uppercase text-gold text-[.66rem] tracking-[.2em]">5:00 pm</div><div class="font-medium text-ink text-[1.35rem]">Hora loca</div></div>
+        </div>
+        <div class="tl-item flex gap-6 py-4">
+          <div class="tl-dot relative z-10 flex h-12 w-12 flex-none items-center justify-center rounded-full border border-mist bg-cream text-royal shadow-[0_6px_18px_rgba(10,31,68,.12)]"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></div>
+          <div class="pt-1"><div class="font-sans uppercase text-gold text-[.66rem] tracking-[.2em]">6:00 pm</div><div class="font-medium text-ink text-[1.35rem]">Fiesta general</div></div>
+        </div>
+        <div class="tl-item flex gap-6 py-4">
+          <div class="tl-dot relative z-10 flex h-12 w-12 flex-none items-center justify-center rounded-full border border-gold bg-cream text-gold shadow-[0_6px_18px_rgba(201,162,90,.25)]"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2l2.4 7.4H22l-6 4.4 2.3 7.2-6.3-4.6L5.7 21 8 14 2 9.6h7.6z"/></svg></div>
+          <div class="pt-1"><div class="font-sans uppercase text-gold text-[.66rem] tracking-[.2em]">9:00 pm</div><div class="font-medium text-ink text-[1.35rem]">Gran sorpresa final</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== LUGAR ===== -->
+  <section id="place" class="relative overflow-hidden bg-ink py-28 px-6 text-ivory text-center">
+    <div data-speed="0.8" class="pointer-events-none absolute -right-24 -top-10 h-72 w-72 rounded-full opacity-25 blur-[90px]" style="background:radial-gradient(circle,#2b5cd6,transparent 70%)"></div>
+    <div class="mx-auto max-w-2xl">
+      <p class="sec-label font-sans uppercase text-gold/70 text-[.62rem] tracking-[.4em] mb-3">03 — Local e Iglesia</p>
+      <div class="sec-label my-2 text-goldsoft"><svg class="mx-auto h-10 w-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M12 22s8-6 8-12a8 8 0 1 0-16 0c0 6 8 12 8 12z"/><circle cx="12" cy="10" r="3"/></svg></div>
+      <p class="sec-label font-serif italic text-mist text-[1.2rem] leading-relaxed mt-3">
+        Jr. Manuel Alonso 242 — El Tambo, Huancayo<br>
+        <span class="text-sky text-[.95rem]">Ref. esquina del Jr. Loreto y Catalina Huanca · Cajas Chico</span>
+      </p>
+      <a class="shine sec-label mt-8 inline-flex items-center gap-2.5 rounded-full bg-gold px-8 py-4 font-sans uppercase text-[.7rem] tracking-[.22em] text-ink transition-all duration-300 hover:-translate-y-0.5 hover:bg-goldsoft hover:shadow-[0_14px_32px_rgba(0,0,0,.35)]"
+         href="https://www.google.com/maps/search/?api=1&query=Jr.+Manuel+Alonso+242+El+Tambo+Huancayo" target="_blank" rel="noopener">
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-6 8-12a8 8 0 1 0-16 0c0 6 8 12 8 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
+        Cómo llegar
+      </a>
+    </div>
+  </section>
+
+  <!-- ===== PADRINOS ===== -->
+  <section id="padrinos" class="relative bg-cream py-28 px-6 text-center">
+    <div class="mx-auto max-w-2xl">
+      <p class="sec-label font-sans uppercase text-gold text-[.62rem] tracking-[.4em] mb-3">04 — Nuestros Padrinos</p>
+      <div class="sec-label my-4 flex items-center justify-center gap-4 text-royal">
+        <span class="h-px w-16" style="background:linear-gradient(90deg,transparent,#aec6ff)"></span>
+        <svg class="h-6 w-6" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7-4.6-9.3-9C1 8.6 2.7 5.5 6 5.5c2 0 3.2 1.2 4 2.4.8-1.2 2-2.4 4-2.4 3.3 0 5 3.1 3.3 6.5C19 16.4 12 21 12 21z"/></svg>
+        <span class="h-px w-16" style="background:linear-gradient(90deg,#aec6ff,transparent)"></span>
+      </div>
+      <div class="mt-8 flex flex-wrap justify-center gap-9">
+        <div class="pad-card min-w-[210px]"><div class="font-serif font-medium text-ink text-[1.5rem]">Aaron Celuz Ruiz Izarra</div><div class="font-sans uppercase text-gold text-[.6rem] tracking-[.25em] mt-1.5">Padrino</div></div>
+        <div class="pad-card min-w-[210px]"><div class="font-serif font-medium text-ink text-[1.5rem]">Carmela Helena Meza Lizarraga</div><div class="font-sans uppercase text-gold text-[.6rem] tracking-[.25em] mt-1.5">Madrina</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== RSVP ===== -->
+  <section id="rsvp" class="relative overflow-hidden py-28 px-6 text-center text-ivory"
+           style="background:radial-gradient(125% 85% at 50% 100%, #14306e 0%, #0a1f44 72%)">
+    <div class="mx-auto max-w-xl">
+      <div class="sec-label mx-auto mb-1.5 text-goldsoft"><svg class="mx-auto h-10 w-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="3" y="8" width="18" height="13" rx="1.5"/><path d="M3 12h18M12 8v13M12 8c-2.5-3.5-7-2-6 1 .7 2 6-1 6-1zM12 8c2.5-3.5 7-2 6 1-.7 2-6-1-6-1z"/></svg></div>
+      <p class="sec-label font-sans uppercase text-gold/70 text-[.62rem] tracking-[.4em]">05 — Un detalle especial</p>
+      <p class="sec-label font-serif italic text-mist text-[1.3rem] leading-relaxed mt-6">
+        Tu compañía en nuestra boda será un honor y una alegría inolvidable.
+        Quienes deseen tener un detalle con los novios, agradecemos de corazón
+        los regalitos y sobres cerrados. Con cariño, esperamos compartir
+        juntos este día tan especial.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== CIERRE ===== -->
+  <section id="closing" class="bg-ink py-32 px-6 text-center text-ivory">
+    <div class="mx-auto max-w-xl">
+      <p id="closeScript" class="font-script text-white text-[clamp(3rem,11vw,6rem)] leading-none">¡Es hora<br>de celebrar!</p>
+      <div class="close-anim mt-7 tracking-[.6em] text-sky">♥ ♥ ♥</div>
+      <p class="close-anim mt-7 font-sans uppercase text-goldsoft text-[.72rem] tracking-[.5em]">Juntos para siempre · 04 · 07 · 2026</p>
+    </div>
+  </section>
+</main>
+
+<!-- GSAP -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script>
+/* ---------- configuración por invitado (query params) ---------- */
+const params = new URLSearchParams(location.search);
+const invitado = (params.get('invitado') || 'Estimado invitado').trim();
+const pases = parseInt(params.get('pases') || '2', 10);
+const whatsapp = (params.get('wsp') || '51999999999').replace(/\D/g,'');
+
+document.title = invitado + ' · Boda Branco & Josselyn';
+document.getElementById('guestName').textContent = invitado;
+document.getElementById('heroGuest').textContent = invitado + ', queremos que seas parte de este día';
+document.getElementById('passesText').textContent =
+  pases === 1 ? 'Reservamos 1 pase exclusivo para ti' : 'Reservamos ' + pases + ' pases para ti';
+
+/* ---------- pétalos ---------- */
+const petalSvg=(a,b)=>`<svg width="22" height="22" viewBox="0 0 24 24"><path d="M12 2C8 6 4 8 4 13a8 8 0 0 0 16 0c0-5-4-7-8-11z" fill="${a}"/><path d="M12 6c-2 2-4 4-4 7a4 4 0 0 0 8 0c0-3-2-5-4-7z" fill="${b}"/></svg>`;
+const cols=[['#2b5cd6','#6f9bff'],['#1d4ee8','#aec6ff'],['#6f9bff','#cdddff'],['#c9a25a','#e3c98c']];
+const pw=document.getElementById('petals');
+for(let i=0;i<20;i++){const p=document.createElement('div');p.className='petal';const c=cols[i%cols.length];
+  p.innerHTML=petalSvg(c[0],c[1]);p.style.left=Math.random()*100+'%';
+  p.style.animationDuration=(8+Math.random()*9)+'s';p.style.animationDelay=(-Math.random()*14)+'s';
+  p.firstChild.style.transform='scale('+(.5+Math.random()*1.1)+')';p.style.opacity=.3+Math.random()*.5;pw.appendChild(p);}
+
+/* ---------- countdown ---------- */
+const target=new Date('2026-07-04T11:00:00-05:00').getTime();
+const pad=n=>String(n).padStart(2,'0');
+const $d=document.getElementById('cd-d'),$h=document.getElementById('cd-h'),
+      $m=document.getElementById('cd-m'),$s=document.getElementById('cd-s');
+(function tick(){let d=target-Date.now();if(d<0)d=0;
+  $d.textContent=Math.floor(d/864e5);$h.textContent=pad(Math.floor(d%864e5/36e5));
+  $m.textContent=pad(Math.floor(d%36e5/6e4));$s.textContent=pad(Math.floor(d%6e4/1e3));
+  setTimeout(tick,1000);})();
+
+/* ---------- GSAP ---------- */
+gsap.registerPlugin(ScrollTrigger);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* portada: timeline de entrada */
+gsap.set(['#cOrn','#cNames','#cGuest','#openBtn'],{autoAlpha:0,y:26});
+const intro=gsap.timeline({defaults:{ease:'power3.out'}});
+intro.to('#cOrn',{autoAlpha:1,y:0,duration:.8},.2)
+     .to('#cNames',{autoAlpha:1,y:0,duration:1},'-=.4')
+     .to('#cLine',{width:170,duration:1,ease:'power2.inOut'},'-=.6')
+     .to('#cGuest',{autoAlpha:1,y:0,duration:.8},'-=.5')
+     .to('#openBtn',{autoAlpha:1,y:0,duration:.7},'-=.4');
+
+/* ---------- música de fondo ---------- */
+const bgm=document.getElementById('bgm'), musicBtn=document.getElementById('musicBtn');
+let musicReady=false;
+function playMusic(){
+  bgm.volume=0;
+  bgm.play().then(()=>{
+    musicBtn.classList.add('playing');
+    gsap.to(bgm,{volume:.85,duration:2.5});   // fade-in suave
+  }).catch(()=>{/* sin archivo o bloqueado: el botón queda para activar manual */});
+}
+musicBtn.addEventListener('click',()=>{
+  if(bgm.paused){ bgm.play().then(()=>{musicBtn.classList.add('playing');gsap.to(bgm,{volume:.85,duration:1});}).catch(()=>{}); }
+  else { gsap.to(bgm,{volume:0,duration:.6,onComplete:()=>bgm.pause()}); musicBtn.classList.remove('playing'); }
+});
+
+/* abrir sobre */
+document.getElementById('openBtn').addEventListener('click',()=>{
+  document.body.style.overflow='auto';
+  musicBtn.classList.remove('hidden'); musicBtn.classList.add('flex');
+  playMusic();
+  gsap.to('#cover',{autoAlpha:0,scale:1.06,duration:1,ease:'power2.inOut',
+    onComplete:()=>{document.getElementById('cover').style.display='none';ScrollTrigger.refresh();}});
+});
+document.body.style.overflow='hidden';
+
+if(!reduce){
+  /* hero entrada */
+  gsap.from('.hero-anim',{autoAlpha:0,y:40,duration:1,stagger:.15,ease:'power3.out',delay:.2,
+    scrollTrigger:{trigger:'#hero',start:'top 80%'}});
+  /* parallax nombres del hero */
+  gsap.to('#heroNames',{yPercent:-18,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:1}});
+  /* parallax flores [data-speed] */
+  gsap.utils.toArray('[data-speed]').forEach(el=>{
+    const s=parseFloat(el.dataset.speed);
+    gsap.to(el,{yPercent:(1-s)*40,ease:'none',scrollTrigger:{trigger:el.closest('section'),start:'top bottom',end:'bottom top',scrub:1}});
+  });
+
+  /* labels de sección */
+  gsap.utils.toArray('.sec-label').forEach(el=>{
+    gsap.from(el,{autoAlpha:0,y:30,duration:.9,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%'}});
+  });
+
+  /* fecha + countdown */
+  gsap.from('.dt-anim > *',{autoAlpha:0,y:30,duration:.8,stagger:.12,ease:'power3.out',scrollTrigger:{trigger:'#date',start:'top 70%'}});
+  gsap.from('.cd-box',{autoAlpha:0,y:24,scale:.85,duration:.7,stagger:.1,ease:'back.out(1.6)',scrollTrigger:{trigger:'.cd-box',start:'top 85%'}});
+
+  /* cronología: línea que se dibuja con el scroll */
+  gsap.to('#tlLine',{scaleY:1,ease:'none',scrollTrigger:{trigger:'#timeline .relative',start:'top 70%',end:'bottom 75%',scrub:.6}});
+  /* items con batch */
+  ScrollTrigger.batch('.tl-item',{start:'top 88%',
+    onEnter:b=>gsap.to(b,{autoAlpha:1,x:0,duration:.7,stagger:.12,ease:'power3.out',overwrite:true})});
+  gsap.set('.tl-item',{autoAlpha:0,x:-30});
+
+  /* padrinos */
+  gsap.from('.pad-card',{autoAlpha:0,y:34,duration:.8,stagger:.18,ease:'power3.out',scrollTrigger:{trigger:'#padrinos',start:'top 75%'}});
+
+  /* cierre */
+  gsap.from('#closeScript',{autoAlpha:0,scale:.9,duration:1.1,ease:'power3.out',scrollTrigger:{trigger:'#closing',start:'top 75%'}});
+  gsap.from('.close-anim',{autoAlpha:0,y:24,duration:.8,stagger:.15,ease:'power3.out',scrollTrigger:{trigger:'#closing',start:'top 65%'}});
+}else{
+  gsap.set('.reveal,.hero-anim,.sec-label,.tl-item,.cd-box,.pad-card',{autoAlpha:1,x:0,y:0});
+  gsap.set('#tlLine',{scaleY:1});
+}
+</script>
+</body>
+</html>
